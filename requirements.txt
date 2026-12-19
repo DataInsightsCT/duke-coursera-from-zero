@@ -1,0 +1,9 @@
+pylint
+pytest
+black
+
+pandas
+numpy
+scikit-learn
+matplotlib
+plotly

@@ -1,5 +1,6 @@
 import pandas as pd
-import numpy as np
+
+# import numpy as np
 
 # 1. Rebuild PJM dataset
 years = [2025]
@@ -14,7 +15,7 @@ for y in years:
 
 full = pd.concat(dfs, ignore_index=True)
 
-import pandas as pd
+# import pandas as pd
 
 # Ensure datetime
 full["Local Time at End of Hour"] = pd.to_datetime(full["Local Time at End of Hour"])
@@ -28,12 +29,18 @@ ba_max = full.loc[idx]
 # Sort by maximum generation
 ba_max_sorted = ba_max.sort_values("Net Generation (MW)", ascending=False)
 
-print(ba_max_sorted.head(3)[["Balancing Authority","Local Time at End of Hour","Net Generation (MW)"]])
+print(
+    ba_max_sorted.head(3)[
+        ["Balancing Authority", "Local Time at End of Hour", "Net Generation (MW)"]
+    ]
+)
 
 # Remove AVA (outlier)
-ba_top20 = ba_max_sorted[(ba_max_sorted["Balancing Authority"] != "AVA") & (ba_max_sorted["Balancing Authority"] != "WACM") & (ba_max_sorted["Balancing Authority"] != "NWMT")].head(20)
-
-
+ba_top20 = ba_max_sorted[
+    (ba_max_sorted["Balancing Authority"] != "AVA")
+    & (ba_max_sorted["Balancing Authority"] != "WACM")
+    & (ba_max_sorted["Balancing Authority"] != "NWMT")
+].head(20)
 
 
 import plotly.express as px
@@ -52,8 +59,7 @@ fig.update_layout(
     xaxis_title="Balancing Authority",
     yaxis_title="Maximum Net Generation (MW)",
     template="plotly_white",
-    height=600
+    height=600,
 )
 
 fig.show()
-
