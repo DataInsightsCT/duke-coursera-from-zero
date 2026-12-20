@@ -8,22 +8,11 @@ def test_wikipedia_connection():
 
     url = "https://en.wikipedia.org/w/api.php"
 
-    params = {
-        "action": "query",
-        "meta": "siteinfo",
-        "format": "json"
-    }
+    params = {"action": "query", "meta": "siteinfo", "format": "json"}
 
-    headers = {
-        "User-Agent": "BartPythonLearning/1.0 (educational project)"
-    }
+    headers = {"User-Agent": "BartPythonLearning/1.0 (educational project)"}
 
-    response = requests.get(
-        url,
-        params=params,
-        headers=headers,
-        timeout=15
-    )
+    response = requests.get(url, params=params, headers=headers, timeout=15)
 
     print("\nWikipedia API diagnostics:")
     print("HTTP status:", response.status_code)
