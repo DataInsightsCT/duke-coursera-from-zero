@@ -1,5 +1,6 @@
-<img width="4032" height="245" alt="image" src="https://github.com/user-attachments/assets/d557f5d7-1b01-4320-8bc0-d6bb6b7159e5" />
-
+<a href="https://github.com/DataInsightsCT/duke-coursera-from-zero/actions/workflows/main.yml">
+  <img src="https://github.com/DataInsightsCT/duke-coursera-from-zero/actions/workflows/main.yml/badge.svg" alt="Python application test with Github Actions">
+</a>
 
 # duke-coursera-from-zero
 Follow along
