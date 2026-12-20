@@ -21,3 +21,17 @@ curl -X 'POST' \
   "name": "Enschede"
 }'
 ...
+
+
+### Build container
+'docker build .'
+'docker image ls'
+
+
+### Run container
+Something like this
+docker run --rm -p 8080:8080 my-python-app:latest
+
+### Invoke POST request
+
+run 'invoke.sh'
