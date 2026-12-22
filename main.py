@@ -15,20 +15,22 @@ class Wiki(BaseModel):
 
 @app.post("/wiki")
 async def scrape_story(wiki: Wiki):
-    result=scrape(name=wiki.name)
-    payload={"wikipage": result}
+    result = scrape(name=wiki.name)
+    payload = {"wikipage": result}
     json_compatible_item_data = jsonable_encoder(payload)
     return JSONResponse(content=json_compatible_item_data)
+
 
 @app.get("/")
 async def root():
     return {"message": "Hello Functions"}
 
+
 @app.get("/add/{num1}/{num2}")
 async def add_numbers(num1: int, num2: int):
-    total=num1+num2
+    total = num1 + num2
     return {"result": total}
 
-if __name__ == '__main__':
-    uvicorn.run(app, port=8080, host="0.0.0.0")
 
+if __name__ == "__main__":
+    uvicorn.run(app, port=8080, host="0.0.0.0")
