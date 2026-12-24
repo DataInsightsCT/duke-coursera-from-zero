@@ -156,9 +156,10 @@ print(f"Number of Balancing Authorities: {len(ba_list)}")
 # 2. Apply Gaussian cleaning to all BAs
 # --------------------------------------------------
 
-full_clean = full.groupby("Balancing Authority", group_keys=False).apply(
-    gaussian_outlier_cleaner, include_groups=False
-)
+#Duplicated in for loop below
+#full_clean = full.groupby("Balancing Authority", group_keys=False).apply(
+#    gaussian_outlier_cleaner, include_groups=False
+#)
 
 # Restore Balancing Authority column if necessary
 # by using the original grouping information.
